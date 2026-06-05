@@ -1,0 +1,896 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الليرة السورية الجديدة - متعدد الفئات</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tahoma', 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f3f0e8 0%, #e8e4d8 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 96%, #e53935 4%);
+    pointer-events: none;
+    opacity: 0.3;
+    z-index: 1;
+}
+
+.syrian-flag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 3;
+    overflow: hidden;
+}
+
+.flag-stripe {
+    position: absolute;
+    width: 100%;
+    height: 33.33%;
+    left: 0;
+}
+
+.flag-green {
+    top: 0;
+    background-color: #007A3D;
+}
+
+.flag-white {
+    top: 33.33%;
+    background-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flag-black {
+    top: 66.66%;
+    background-color: #000000;
+}
+
+.stars-container {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    justify-content: center;
+}
+
+.red-star {
+    color: #CE1126;
+    font-size: 8px;
+    text-shadow: 0 0 1px #fff;
+    line-height: 1;
+}
+
+.header {
+    background: linear-gradient(90deg, #c8a34d, #d4b15f);
+    color: #0f3d2e;
+    padding: 16px;
+    padding-right: 70px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 25px;
+    font-size: 18px;
+    position: relative;
+    z-index: 2;
+}
+
+.label {
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #333;
+    font-weight: bold;
+}
+
+.input-box {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #ddd;
+    border-radius: 14px;
+    background: #f8f9fa;
+    font-size: 20px;
+    text-align: center;
+    outline: none;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+}
+
+.input-box:focus {
+    border-color: #c8a34d;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(200, 163, 77, 0.2);
+}
+
+.cards {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    flex: 1;
+    padding: 16px 10px;
+    border-radius: 16px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.old {
+    background: #f1f3f5;
+    border: 2px solid #ddd;
+    color: #555;
+}
+
+.new {
+    background: linear-gradient(135deg, #dff8ec, #c5f0dd);
+    border: 2px solid #2fbf71;
+    color: #0f5132;
+}
+
+.value {
+    font-size: 24px;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.section-title {
+    margin: 25px 0 15px;
+    text-align: center;
+    font-weight: bold;
+    color: #0f3d2e;
+    font-size: 18px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 25%;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #c8a34d, transparent);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.money-card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 12px;
+    border: 3px solid #e0e0e0;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    overflow: hidden;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.money-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.money-card.selected {
+    border-color: #2f7f6f;
+    background: #f0f9f6;
+    box-shadow: 0 8px 16px rgba(47, 127, 111, 0.15);
+}
+
+.money-number {
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border: 2px solid #ddd;
+}
+
+.money-value {
+    font-size: 50px;
+    font-weight: 900;
+    color: #0f3d2e;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.currency-text {
+    text-align: center;
+    font-weight: bold;
+    color: #0f3d2e;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 16px;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #2f7f6f;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 13px;
+    border-radius: 20px;
+    display: none;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    z-index: 3;
+}
+
+.money-card.selected .badge {
+    display: block;
+}
+
+.control-buttons-container {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 4;
+}
+
+.control-btn-small {
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border: 2px solid #2f7f6f;
+    color: #2f7f6f;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.control-btn-small:hover {
+    background: #2f7f6f;
+    color: white;
+    transform: scale(1.1);
+}
+
+.quick-add-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    background: #4CAF50;
+    color: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 4;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    border: 2px solid white;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.quick-add-btn:hover {
+    background: #388E3C;
+    transform: scale(1.1);
+}
+
+.quick-add-10 {
+    background: #2196F3;
+}
+
+.quick-add-10:hover {
+    background: #0b7dda;
+}
+
+.help-text {
+    text-align: center;
+    margin-top: 20px;
+    color: #666;
+    font-size: 14px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-right: 4px solid #c8a34d;
+}
+
+.help-text strong {
+    color: #2f7f6f;
+}
+
+.summary {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f0f9f6;
+    border-radius: 14px;
+    border: 2px solid #2f7f6f;
+}
+
+.summary h3 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #0f5132;
+}
+
+.summary-list {
+    list-style: none;
+    padding: 10px;
+}
+
+.summary-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ccc;
+    display: flex;
+    justify-content: space-between;
+}
+
+.summary-list li:last-child {
+    border-bottom: none;
+    font-weight: bold;
+    color: #0f3d2e;
+    font-size: 17px;
+}
+
+.control-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.control-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.reset-btn {
+    background: #e53935;
+    color: white;
+}
+
+.reset-btn:hover {
+    background: #c62828;
+    transform: translateY(-3px);
+}
+
+.clear-btn {
+    background: #ff9800;
+    color: white;
+}
+
+.clear-btn:hover {
+    background: #ef6c00;
+    transform: translateY(-3px);
+}
+
+.progress-container {
+    margin-top: 20px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2fbf71, #4CAF50);
+    border-radius: 10px;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+.money-card[data-value="500"] .money-number { 
+    background: linear-gradient(135deg, #f9f3e9, #e8d9b5);
+    border-color: #c8a34d;
+    color: #8B6914;
+}
+.money-card[data-value="200"] .money-number { 
+    background: linear-gradient(135deg, #e8f5e9, #a5d6a7);
+    border-color: #2f7f6f;
+    color: #0d4d36;
+}
+.money-card[data-value="100"] .money-number { 
+    background: linear-gradient(135deg, #e8f5e9, #a5d6a7);
+    border-color: #4CAF50;
+    color: #1b5e20;
+}
+.money-card[data-value="50"] .money-number { 
+    background: linear-gradient(135deg, #e3f2fd, #ffcc80);
+    border-color: #2196F3;
+    color: #0d47a1;
+}
+.money-card[data-value="25"] .money-number { 
+    background: linear-gradient(135deg, #f3e5f5, #90caf9);
+    border-color: #9C27B0;
+    color: #4a148c;
+}
+.money-card[data-value="10"] .money-number { 
+    background: linear-gradient(135deg, #fff3e0, #ce93d8);
+    border-color: #FF9800;
+    color: #e65100;
+}
+
+.quick-add-group {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    gap: 5px;
+    z-index: 4;
+}
+
+.quick-add-btn {
+    width: 30px;
+    height: 30px;
+    background: #4CAF50;
+    color: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    border: 2px solid white;
+    font-size: 16px;
+    transition: all 0.2s ease;
+}
+
+.quick-add-btn:hover {
+    background: #388E3C;
+    transform: scale(1.1);
+}
+
+.quick-add-10 {
+    background: #2196F3;
+}
+
+.quick-add-10:hover {
+    background: #0b7dda;
+}
+
+.quick-add-50 {
+    background: #9C27B0;
+}
+
+.quick-add-50:hover {
+    background: #7b1fa2;
+}
+
+.quick-add-100 {
+    background: #FF9800;
+}
+
+.quick-add-100:hover {
+    background: #ef6c00;
+}
+
+.quick-add-large {
+    background: #e53935;
+    font-size: 14px;
+    width: 35px;
+}
+
+.quick-add-large:hover {
+    background: #c62828;
+}
+
+.quick-add-xlarge {
+    background: #795548;
+    font-size: 12px;
+    width: 35px;
+}
+
+.quick-add-xlarge:hover {
+    background: #5d4037;
+}
+
+@media (max-width: 480px) {
+    .container {
+        max-width: 100%;
+        padding: 15px;
+    }
+    
+    .syrian-flag {
+        width: 40px;
+        height: 26px;
+        top: 12px;
+        right: 12px;
+    }
+    
+    .red-star {
+        font-size: 7px;
+    }
+    
+    .money-card {
+        height: 130px;
+    }
+    
+    .money-value {
+        font-size: 42px;
+    }
+    
+    .currency-text {
+        font-size: 14px;
+    }
+    
+    .control-btn-small {
+        width: 26px;
+        height: 26px;
+        font-size: 16px;
+    }
+    
+    .quick-add-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="syrian-flag" title="علم سورية الجديد">
+        <div class="flag-stripe flag-green"></div>
+        <div class="flag-stripe flag-white">
+            <div class="stars-container">
+                <span class="red-star">★</span>
+                <span class="red-star">★</span>
+                <span class="red-star">★</span>
+            </div>
+        </div>
+        <div class="flag-stripe flag-black"></div>
+    </div>
+    
+    <div class="header">جرب الليرة السورية الجديدة</div>
+
+    <div class="label">اكتب المبلغ القديم بالليرة السورية</div>
+    <input class="input-box" id="oldInput" placeholder="مثال: 500000" oninput="convertAmount()">
+
+    <div class="cards">
+        <div class="card old">
+            المبلغ القديم
+            <div class="value" id="oldAmount">0</div>
+        </div>
+        <div class="card new">
+            المبلغ الجديد
+            <div class="value" id="newAmount">0</div>
+        </div>
+    </div>
+
+    <div class="section-title">اختر فئات الدفع (انقر لإضافة فئات)</div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="grid" id="moneyGrid"></div>
+    
+    <div class="control-buttons">
+        <button class="control-btn reset-btn" onclick="resetAll()">إعادة ضبط الكل</button>
+        <button class="control-btn clear-btn" onclick="clearSelection()">مسح الفئات المختارة</button>
+    </div>
+    
+    <div class="summary" id="summary" style="display: none;">
+        <h3>تفصيل المبلغ المختار</h3>
+        <ul class="summary-list" id="summaryList"></ul>
+    </div>
+
+    <div class="help-text">
+       <p>Eng.HaydraAsaad</p>
+    </div>
+</div>
+
+<script>
+const denominations = [
+    { value: 500, color: "#c8a34d" },
+    { value: 200, color: "#2f7f6f" },
+    { value: 100, color: "#4CAF50" },
+    { value: 50, color: "#2196F3" },
+    { value: 25, color: "#9C27B0" },
+    { value: 10, color: "#FF9800" }
+];
+
+let selectedDenominations = {
+    500: 0,
+    200: 0,
+    100: 0,
+    50: 0,
+    25: 0,
+    10: 0
+};
+
+let newAmount = 0;
+let currentTotal = 0;
+
+function initialize() {
+    renderMoneyGrid();
+    convertAmount();
+}
+
+function convertAmount() {
+    let value = document.getElementById("oldInput").value.replace(/\D/g, '');
+    
+    if (value === "") {
+        document.getElementById("oldAmount").innerText = "0";
+        document.getElementById("newAmount").innerText = "0";
+        newAmount = 0;
+        currentTotal = 0;
+        updateSelection();
+        return;
+    }
+
+    let oldVal = parseInt(value);
+    newAmount = Math.floor(oldVal / 100);
+
+    document.getElementById("oldAmount").innerText = oldVal.toLocaleString("en-US");
+    document.getElementById("newAmount").innerText = newAmount.toLocaleString("en-US");
+    
+    if (currentTotal > newAmount) {
+        resetAll();
+    } else {
+        updateSelection();
+    }
+}
+
+function renderMoneyGrid() {
+    const grid = document.getElementById("moneyGrid");
+    grid.innerHTML = "";
+
+    denominations.forEach(denom => {
+        const card = document.createElement("div");
+        const paperCount = selectedDenominations[denom.value] || 0;
+        const isSelected = paperCount > 0;
+        
+        card.className = "money-card" + (isSelected ? " selected" : "");
+        card.setAttribute("data-value", denom.value);
+        
+        card.innerHTML = `
+            <div class="control-buttons-container">
+                <div class="control-btn-small" onclick="removePaper(event, ${denom.value})">−</div>
+                <div class="control-btn-small" onclick="addPaper(event, ${denom.value})">+</div>
+            </div>
+            <div class="quick-add-group">
+                <div class="quick-add-btn quick-add-10" onclick="quickAdd(event, ${denom.value}, 10)" title="أضف 10 أوراق">10</div>
+                <div class="quick-add-btn quick-add-50" onclick="quickAdd(event, ${denom.value}, 50)" title="أضف 50 ورقة">50</div>
+                <div class="quick-add-btn quick-add-100" onclick="quickAdd(event, ${denom.value}, 100)" title="أضف 100 ورقة">100</div>
+                <div class="quick-add-btn quick-add-large" onclick="quickAddMax(event, ${denom.value})" title="أضف أقصى عدد ممكن">Max</div>
+            </div>
+            <div class="badge">${paperCount} ورقة</div>
+            <div class="money-number">
+                <div class="money-value">${denom.value}</div>
+            </div>
+            <div class="currency-text">${denom.value} ليرة سورية</div>
+        `;
+
+        card.onclick = (e) => {
+            if (!e.target.classList.contains('control-btn-small') && 
+                !e.target.classList.contains('quick-add-btn')) {
+                addPaper(e, denom.value);
+            }
+        };
+
+        grid.appendChild(card);
+    });
+}
+
+function addPaper(event, denomination, count = 1) {
+    if (event) event.stopPropagation();
+    
+    currentTotal = calculateCurrentTotal();
+    
+    if (currentTotal + (denomination * count) <= newAmount) {
+        selectedDenominations[denomination] = (selectedDenominations[denomination] || 0) + count;
+        currentTotal += denomination * count;
+        updateSelection();
+    } else {
+        let available = Math.floor((newAmount - currentTotal) / denomination);
+        if (available > 0) {
+            selectedDenominations[denomination] = (selectedDenominations[denomination] || 0) + available;
+            currentTotal += denomination * available;
+            updateSelection();
+        } else {
+            alert(`لا يمكن إضافة ${denomination} ل.س × ${count} لأن المجموع سيتجاوز ${newAmount} ل.س`);
+        }
+    }
+}
+
+function removePaper(event, denomination, count = 1) {
+    if (event) event.stopPropagation();
+    
+    if (selectedDenominations[denomination] >= count) {
+        selectedDenominations[denomination] -= count;
+        currentTotal -= denomination * count;
+        updateSelection();
+    } else if (selectedDenominations[denomination] > 0) {
+        let removed = selectedDenominations[denomination];
+        selectedDenominations[denomination] = 0;
+        currentTotal -= denomination * removed;
+        updateSelection();
+    }
+}
+
+function quickAdd(event, denomination, count) {
+    event.stopPropagation();
+    addPaper(null, denomination, count);
+}
+
+function quickAddMax(event, denomination) {
+    event.stopPropagation();
+    
+    currentTotal = calculateCurrentTotal();
+    let available = Math.floor((newAmount - currentTotal) / denomination);
+    
+    if (available > 0) {
+        selectedDenominations[denomination] = (selectedDenominations[denomination] || 0) + available;
+        currentTotal += denomination * available;
+        updateSelection();
+    } else {
+        alert(`لا يمكن إضافة المزيد من فئة ${denomination} ل.س`);
+    }
+}
+
+function calculateCurrentTotal() {
+    let total = 0;
+    for (const [denom, count] of Object.entries(selectedDenominations)) {
+        total += parseInt(denom) * count;
+    }
+    return total;
+}
+
+function updateSelection() {
+    renderMoneyGrid();
+    updateSummary();
+    updateProgressBar();
+}
+
+function updateProgressBar() {
+    const progressBar = document.getElementById("progressBar");
+    const percentage = newAmount > 0 ? (currentTotal / newAmount) * 100 : 0;
+    progressBar.style.width = `${percentage}%`;
+    
+    if (percentage === 100) {
+        progressBar.style.background = "linear-gradient(90deg, #2fbf71, #4CAF50)";
+    } else if (percentage >= 80) {
+        progressBar.style.background = "linear-gradient(90deg, #FF9800, #FF5722)";
+    } else {
+        progressBar.style.background = "linear-gradient(90deg, #2196F3, #03A9F4)";
+    }
+}
+
+function updateSummary() {
+    const summary = document.getElementById("summary");
+    const summaryList = document.getElementById("summaryList");
+    
+    currentTotal = calculateCurrentTotal();
+    
+    if (currentTotal === 0 || newAmount === 0) {
+        summary.style.display = "none";
+        return;
+    }
+    
+    summary.style.display = "block";
+    
+    let itemsHTML = "";
+    let totalCalculated = 0;
+    
+    const sortedDenominations = Object.keys(selectedDenominations)
+        .map(Number)
+        .sort((a, b) => b - a);
+
+    for (const denom of sortedDenominations) {
+        const count = selectedDenominations[denom];
+        if (count > 0) {
+            const subtotal = count * denom;
+            itemsHTML += `<li>${count} × ${denom} ل.س = <strong>${subtotal} ل.س</strong></li>`;
+            totalCalculated += subtotal;
+        }
+    }
+
+    itemsHTML += `<li>المجموع: <strong>${totalCalculated} ل.س</strong></li>`;
+    
+    const remaining = newAmount - totalCalculated;
+    if (remaining > 0) {
+        itemsHTML += `<li style="color: #e53935;">متبقي: <strong>${remaining} ل.س</strong></li>`;
+    } else if (remaining === 0) {
+        itemsHTML += `<li style="color: #2f7f6f; font-weight: bold;">تم تغطية المبلغ بالكامل ✓</li>`;
+    }
+    
+    summaryList.innerHTML = itemsHTML;
+}
+
+function resetAll() {
+    document.getElementById("oldInput").value = "";
+    document.getElementById("oldAmount").innerText = "0";
+    document.getElementById("newAmount").innerText = "0";
+    newAmount = 0;
+    currentTotal = 0;
+    
+    for (const denomObj of denominations) {
+        selectedDenominations[denomObj.value] = 0;
+    }
+    
+    updateSelection();
+}
+
+function clearSelection() {
+    for (const denomObj of denominations) {
+        selectedDenominations[denomObj.value] = 0;
+    }
+    currentTotal = 0;
+    updateSelection();
+}
+
+window.onload = function() {
+    initialize();
+};
+</script>
+
+</body>
+</html>
+```
